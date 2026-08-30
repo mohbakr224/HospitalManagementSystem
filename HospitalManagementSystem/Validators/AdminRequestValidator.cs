@@ -1,0 +1,17 @@
+﻿using FluentValidation;
+using HospitalManagementSystem.DTOS.Request;
+
+namespace HospitalManagementSystem.Validators
+{
+    public class AdminRequestValidator:AbstractValidator<AdminRequestDTO>
+    {
+        public AdminRequestValidator() 
+        {
+
+            RuleFor(x => x.Password).NotEmpty().WithMessage("Password is required.")
+                .MinimumLength(6).WithMessage("Password must be at least 6 charaters");
+            RuleFor(x => x.Email).NotEmpty().WithMessage("Email is required.")
+                 .EmailAddress().WithMessage("Invalid email format.");
+        }
+    }
+}
