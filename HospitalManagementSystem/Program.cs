@@ -200,10 +200,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFrontend", policy =>
     {
         policy
-            .WithOrigins(
-                "https://localhost:7035",
-                "http://localhost:5188"
-            )
+            .WithOrigins("http://localhost:5173")
             .AllowAnyMethod()
             .AllowAnyHeader()
             .AllowCredentials();
@@ -217,22 +214,8 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddRateLimiter(options =>
 {
-    // --------------------------------------------------------
-    // Default rejection status
-    // --------------------------------------------------------
-
     options.RejectionStatusCode =
         StatusCodes.Status429TooManyRequests;
-
-
-    // --------------------------------------------------------
-    // Global Rate Limiter
-    //
-    // Authenticated user  -> User ID
-    // Anonymous user      -> IP Address
-    //
-    // 60 requests / minute
-    // --------------------------------------------------------
 
     options.GlobalLimiter =
         PartitionedRateLimiter.Create<HttpContext, string>(
@@ -298,11 +281,6 @@ builder.Services.AddRateLimiter(options =>
             limiterOptions.QueueLimit = 0;
         });
 
-
-    // --------------------------------------------------------
-    // Rejected Request
-    // --------------------------------------------------------
-
     options.OnRejected = async (
         context,
         cancellationToken) =>
@@ -328,11 +306,6 @@ builder.Services.AddRateLimiter(options =>
                 ((int)retryAfter.TotalSeconds)
                 .ToString();
         }
-
-
-        // ----------------------------------------------------
-        // RFC 9457 ProblemDetails
-        // ----------------------------------------------------
 
         var problemDetails = new ProblemDetails
         {

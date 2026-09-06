@@ -1,3 +1,4 @@
+using HospitalManagementSystem.Enums;
 using System.Globalization;
 
 namespace HospitalManagementSystem.DTOS.Request
@@ -13,5 +14,6 @@ namespace HospitalManagementSystem.DTOS.Request
         public string? Description { get; set; }
         public int YearsOfExperience { get; set; }
         public int ConsultationFee { get; set; }
+        public Gender gender { get; set; }
     }
 }

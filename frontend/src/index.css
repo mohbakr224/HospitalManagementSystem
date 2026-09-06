@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+@theme {
+    --font-outfit: "Outfit", sans-serif;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@layer components {
+  .active p{
+    @apply border-b-2 border-[#5F6FFF]
+  }
+  .my-title {
+    @apply font-outfit text-[40px];
+  }
+  .my-subtitle{
+    @apply text-[18px] font-outfit font-extralight mb-10;
+     vertical-align: middle;
+  }
+}

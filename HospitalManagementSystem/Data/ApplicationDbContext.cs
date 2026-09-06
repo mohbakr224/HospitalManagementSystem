@@ -27,6 +27,7 @@ namespace HospitalManagementSystem.Data
                 entity.Property(d => d.description);
                 entity.Property(d => d.yearsOfExperience);
                 entity.Property(d => d.consultationFee);
+                entity.Property(d => d.gender);
 
                 entity.HasOne(d => d.department)
                     .WithMany(dep => dep.Doctors)
